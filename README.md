@@ -5,7 +5,30 @@ Counts parcels on a conveyor, estimates the speed of each parcel and of the belt
 and shows whether the belt is running or stopped.
 
 ## Plan of action
-WRITE YOUR PLAN OF ACTION HERE
+
+**Goal:** From a conveyor video, find three things: the number of parcels, the speed of each parcel and the speed of the belt.
+
+**What I did**
+1. I trained a small model, YOLO26n, on a public cardboard box dataset using Google Colab.
+2. I tested it on a stock conveyor video from Pexels. It did badly and drew large, wrong boxes, because the video looked different from what it had learned.
+3. I switched to YOLOE-26n, a small ready-made model that finds objects from text words like "parcel".
+4. I used ByteTrack to give each parcel an ID, so it can be followed from frame to frame.
+5. I marked four points on the belt to change pixels into centimetres.
+6. A parcel is counted when it crosses a line. Its speed comes from how far it moves over time.
+7. For belt speed, I tracked small details on an empty strip of the belt.
+
+**Limits**
+- I did not know the real belt size, so I assumed 120 x 60 cm. The speeds are only estimates.
+- Some parcels are missed, especially when detection is weak, so the count can be wrong.
+- I used a stock video and did not build my own belt.
+- I did not properly test a stopped belt, a slow belt, touching parcels or changing light.
+
+**What I would do next**
+- Label frames from the real factory camera and train the small model on them.
+- Measure the real belt once, so the speeds are correct.
+- Record test videos with stops, touching parcels and different lighting.
+- Run it on a real edge device and check the speed there.
+
 
 ## How it works
 1. A nano detector finds parcels.
